@@ -1,0 +1,265 @@
+#!/bin/bash
+# ============================================================
+# COMPREHENSIVE LINUX REFERENCE SCRIPT (DETAILED)
+# ============================================================
+
+press_enter() {
+    echo ""
+    echo "Press [ENTER] to return to the menu..."
+    read -r
+}
+
+# --- 1. SYSTEM & HARDWARE ---
+menu_system() {
+    clear
+    echo "--- SECTION 1: SYSTEM & INITIAL COMMANDS ---"
+    echo "GENERAL SYSTEM COMMANDS:"
+    echo "  pwd           - Print Working Directory."
+    echo "                  -L (logical path/links), -P (physical path)."
+    echo "  clear         - Clears terminal screen."
+    echo "  whoami        - Displays effective username."
+    echo "  lsb_release   - -i (ID), -d (Description), -r (Release), -c (Codename), -a (All)."
+    echo "  passwd        - -d (delete), -l (lock), -u (unlock), -e (expire), -S (status)."
+    echo "  exit / logout - Terminate session."
+    
+    echo "HARDWARE & KERNEL:"
+    echo "  uname         - -a (All), -s (Kernel name), -r (Release), -v (Version), -n (Node), -o (OS)."
+    echo "  lshw          - List Hardware. Use with 'sudo'. -html, -xml, -json, -short."
+    echo "  chvt [n]      - Change to virtual terminal n (1-7)."
+    
+    echo "POWER MANAGEMENT:"
+    echo "  reboot        - Restarts system."
+    echo "  shutdown      - -h (halt), -p (poweroff), -r (reboot), -c (cancel)."
+    echo "                  Time: 'now', '+n' (minutes), 'hh:mm'."
+    press_enter
+}
+
+# --- 2. FILESYSTEM MANAGEMENT ---
+menu_files() {
+    clear
+    echo "--- SECTION 2: FILE & DIRECTORY MANAGEMENT ---"
+    echo "LISTING (ls):"
+    echo "  -l (long), -a (all), -h (human), -i (inode), -R (recursive), -r (reverse), -t (sort by time)."
+    
+    echo "OPERATIONS:"
+    echo "  cd            - Navigate (~ home, - previous, .. parent)."
+    echo "  mkdir / rmdir - -p (create/remove parents)."
+    echo "  touch         - -a (access time), -m (modification time), -t [[CC]YY]MMDDhhmm[.ss]."
+    echo "  cp            - -R (recursive), -i (interactive), -l (hard link), -p (preserve attributes)."
+    echo "  mv            - -i (interactive), -u (update if newer), -v (verbose)."
+    echo "  rm            - -r (recursive), -f (force), -i (interactive)."
+    
+    echo "DISK & LINKS:"
+    echo "  df            - -h (human), -T (filesystem type), -i (inodes)."
+    echo "  du            - -h (human), -s (summary), -c (total), -a (all files)."
+    echo "  ln            - (default: hard link), -s (symbolic/soft link), -f (force), -i (interactive)."
+    echo "  stat          - Display file or file system status."
+    
+    echo "SEARCHING:"
+    echo "  whereis       - -b (binary), -m (manual), -s (source)."
+    echo "  locate        - -i (ignore case), -c (count), -e (existing files only)."
+    echo "  find [path] [expression]:"
+    echo "                  -name, -type (f, d, l), -size, -mtime, -user, -perm."
+    press_enter
+}
+
+# --- 3. REDIRECTION & TEXT PROCESSING ---
+menu_io() {
+    clear
+    echo "--- SECTION 3: REDIRECTION, PIPES & TEXT ---"
+    echo "REDIRECTIONS:"
+    echo "  > / >>        - Redirect stdout (Overwrite/Append)."
+    echo "  2> / 2>>      - Redirect stderr (Overwrite/Append)."
+    echo "  &> / &>>      - Redirect both stdout and stderr (Overwrite/Append)."
+    echo "  <             - Redirect stdin."
+    echo "  2>&1          - Redirect stderr to stdout."
+    
+    echo "TEXT UTILITIES:"
+    echo "  cat / tac     - Display file (tac displays in reverse)."
+    echo "  more / less   - Paginated viewing."
+    echo "  head / tail   - -n [num] (lines), -c [num] (bytes), -f (follow tail)."
+    echo "  grep          - -i (ignore case), -v (invert), -r (recursive), -n (line number), -c (count)."
+    echo "  wc            - -l (lines), -w (words), -c (bytes), -m (chars)."
+    echo "  sort          - -r (reverse), -n (numeric), -k (field/column)."
+    echo "  uniq          - -c (count), -d (duplicates), -u (unique only)."
+    press_enter
+}
+
+# --- 4. USERS & GROUPS ---
+menu_users() {
+    clear
+    echo "--- SECTION 4: USERS, GROUPS & SECURITY ---"
+    echo "USER MANAGEMENT:"
+    echo "  useradd       - -m (create home), -s (shell), -g (primary group), -G (secondary groups)."
+    echo "  usermod       - -l (new name), -d (new home), -L (lock), -U (unlock), -aG (append to group)."
+    echo "  userdel       - -r (remove home and mail spool)."
+    
+    echo "GROUP MANAGEMENT:"
+    echo "  groupadd      - -g (specific GID)."
+    echo "  groupmod      - -n (new name), -g (new GID)."
+    echo "  groupdel      - Deletes a group."
+    
+    echo "SECURITY & PRIVILEGE:"
+    echo "  id / groups   - Show identity information."
+    echo "  su            - -, -l, --login (load full environment)."
+    echo "  sudo          - -u (user), -i (login), -l (list), -k (invalidate timestamp)."
+    echo "  visudo        - Edit /etc/sudoers (Syntax: user host=(runas) commands)."
+    press_enter
+}
+
+# --- 5. PERMISSIONS ---
+menu_permissions() {
+    clear
+    echo "--- SECTION 5: PERMISSIONS & OWNERSHIP ---"
+    echo "MODES:"
+    echo "  Read (4), Write (2), Execute (1)."
+    echo "  Owner / Group / Others (rwx rwx rwx)."
+    
+    echo "COMMANDS:"
+    echo "  chmod         - -R (recursive), --reference=RFILE (copy perms)."
+    echo "                  Numeric: 755 (rwxr-xr-x), 644 (rw-r--r--)."
+    echo "                  Symbolic: [ugoa][+-=][rwxXst]."
+    echo "  chown         - -R (recursive), -h (affect symlinks). user:group syntax."
+    echo "  chgrp         - -R (recursive). Change group only."
+    echo "  umask         - Set/show default bitmask (e.g., 022)."
+    
+    echo "SPECIAL BITS:"
+    echo "  SetUID (4), SetGID (2), Sticky Bit (1)."
+    echo "  chmod 1777 /tmp (Sticky Bit)."
+    press_enter
+}
+
+# --- 6. PROCESSES & MONITORING ---
+menu_processes() {
+    clear
+    echo "--- SECTION 6: PROCESSES & MONITORING ---"
+    echo "MONITORING:"
+    echo "  ps            - aux (a: all users, u: user-oriented, x: no terminal)."
+    echo "                  -ef (e: all, f: full listing)."
+    echo "  top / htop    - Real-time display. htop: -u (user), -p (PIDs)."
+    echo "  free          - -h (human), -b/k/m/g (bytes/kb/mb/gb), -t (total), -s [sec] (delay)."
+    echo "  uptime        - -p (pretty format), -s (since/start time)."
+    
+    echo "CONTROL:"
+    echo "  kill          - -l (list signals), -9 (SIGKILL), -15 (SIGTERM), -1 (SIGHUP)."
+    echo "  pkill / killall- Kill by process name."
+    echo "  nice / renice - -n [priority] (-20 to 19)."
+    echo "  jobs / fg / bg- Job control for background tasks (&)."
+    
+    echo "LOGS:"
+    echo "  journalctl    - -b (this boot), -u [unit], -f (follow), -p [pri] (priority), -k (kernel)."
+    press_enter
+}
+
+# --- 7. BACKUPS & SCHEDULING ---
+menu_backup_cron() {
+    clear
+    echo "--- SECTION 7: BACKUPS & SCHEDULING ---"
+    echo "TAR ARCHIVING:"
+    echo "  -c (create), -x (extract), -v (verbose), -f (file), -t (list)."
+    echo "  -z (gzip), -j (bzip2), -J (xz), -p (preserve permissions), -C [dir] (change dir)."
+    
+    echo "COMPRESSION:"
+    echo "  gzip / gunzip - -c (stdout), -d (decompress), -r (recursive), -# (1-9 speed/ratio)."
+    echo "  zip / unzip   - -r (recursive), -e (encrypt), -P (password)."
+    
+    echo "SCHEDULING:"
+    echo "  at            - -f (file), -l (list), -d (delete). Time: 'now + 5 minutes'."
+    echo "  crontab       - -e (edit), -l (list), -r (remove), -u [user] (admin only)."
+    echo "                  Format: minute hour day_of_month month day_of_week command"
+    press_enter
+}
+
+# --- 8. SCRIPTING LOOPS & SYNTAX ---
+menu_loops() {
+    clear
+    echo "--- SECTION 8: BASH CONTROL STRUCTURES ---"
+    echo "1. FOR LOOP (List iteration):"
+    echo "   for var in list; do"
+    echo "       commands"
+    echo "   done"
+    echo "   Example: for i in {1..5}; do echo \$i; done"
+    echo ""
+    echo "2. WHILE LOOP (Condition is true):"
+    echo "   while [ condition ]; do"
+    echo "       commands"
+    echo "   done"
+    echo ""
+    echo "3. UNTIL LOOP (Until condition is true):"
+    echo "   until [ condition ]; do"
+    echo "       commands"
+    echo "   done"
+    echo ""
+    echo "4. SELECT LOOP (Interactive menu):"
+    echo "   select var in option1 option2; do"
+    echo "       commands"
+    echo "   done"
+    echo ""
+    echo "5. CASE STATEMENT (Pattern matching):"
+    echo "   case \$var in"
+    echo "       pattern1) commands ;; "
+    echo "       *) default_commands ;;"
+    echo "   esac"
+    press_enter
+}
+
+# --- 9. SCRIPTING VARIABLES & LOGIC ---
+menu_scripting() {
+    clear
+    echo "--- SECTION 9: BASH VARIABLES & LOGIC ---"
+    echo "VARIABLES:"
+    echo "  Assignment: NAME=\"Value\" (No spaces!). Access: \$NAME or \${NAME}."
+    echo "  Export: export NAME=\"Value\" (Make available to child processes)."
+    echo "  Substitution: VAR=\$(command) - Saves output of command to variable."
+    
+    echo "SPECIAL VARIABLES:"
+    echo "  \$0 (script name), \$1-\$9 (args), \$# (arg count), \$? (exit status)."
+    echo "  \$\$ (PID), \$! (last background PID), \$@ (all args)."
+    
+    echo "LOGIC [ tests ]:"
+    echo "  Files: -e (exists), -f (file), -d (dir), -s (not empty), -r/w/x (perms)."
+    echo "  Numeric: -eq (==), -ne (!=), -lt (<), -le (<=), -gt (>), -ge (>=)."
+    echo "  Strings: = (equal), != (not equal), -z (is empty), -n (not empty)."
+    echo "  Boolean: ! (NOT), -a (AND), -o (OR)."
+    
+    echo "FUNCTIONS:"
+    echo "  function_name() {"
+    echo "      commands"
+    echo "  }"
+    press_enter
+}
+
+# --- MAIN LOOP ---
+while true; do
+    clear
+    echo "============================================================"
+    echo "           LINUX MASTER ADMINISTRATION REFERENCE            "
+    echo "============================================================"
+    echo "  1. System & Hardware (uname, lshw, shutdown)"
+    echo "  2. Filesystem Management (ls, cd, cp, ln, find)"
+    echo "  3. Redirection & Text (grep, cat, awk, stdout)"
+    echo "  4. User & Group Administration (usermod, sudo)"
+    echo "  5. Permissions & Ownership (chmod, chown, umask)"
+    echo "  6. Processes & Monitoring (ps, top, kill, logs)"
+    echo "  7. Backups, Compression & Scheduling (tar, cron)"
+    echo "  8. Scripting Control Loops (for, while, select)"
+    echo "  9. Variables, Logic & Functions"
+    echo ""
+    echo "  0. Exit"
+    echo "============================================================"
+    read -p "Select a category [0-9]: " choice
+
+    case $choice in
+        1) menu_system ;;
+        2) menu_files ;;
+        3) menu_io ;;
+        4) menu_users ;;
+        5) menu_permissions ;;
+        6) menu_processes ;;
+        7) menu_backup_cron ;;
+        8) menu_loops ;;
+        9) menu_scripting ;;
+        0) clear; echo "Terminal session ended."; exit 0 ;;
+        *) echo "Invalid choice."; sleep 1 ;;
+    esac
+done
